@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jurnal Basis Data — Panduan & Latihan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-warm: #f7f4ee;
+      --bg-card: #ffffff;
+      --navy: #0f2537;
+      --navy-soft: #475569;
+      --terracotta: #d95d39;
+      --terracotta-dark: #b44626;
+      --terracotta-tint: #fff1ec;
+      --teal-tint: #e6f4f1;
+      --teal-ink: #0f5c4e;
+      --rose-tint: #fdecec;
+      --rose-ink: #b91c1c;
+      --line: #dcd6ca;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg-warm);
+      color: var(--navy);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* HEADER */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(247, 244, 238, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 2px solid var(--navy);
+    }
+
+    .header-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0.9rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: baseline;
+      gap: 0.55rem;
+    }
+
+    .brand-title {
+      font-family: 'Fraunces', serif;
+      font-weight: 800;
+      font-size: 1.35rem;
+      letter-spacing: -0.5px;
+    }
+
+    .brand-tag {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--terracotta);
+      text-transform: uppercase;
+    }
+
+    .nav-tabs {
+      display: flex;
+      gap: 0.4rem;
+    }
+
+    .tab-btn {
+      background: var(--bg-card);
+      border: 1.5px solid var(--line);
+      color: var(--navy-soft);
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.88rem;
+      padding: 0.5rem 1.15rem;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.18s;
+    }
+
+    .tab-btn:hover {
+      border-color: var(--navy);
+      color: var(--navy);
+    }
+
+    .tab-btn.active {
+      background: var(--navy);
+      border-color: var(--navy);
+      color: #ffffff;
+    }
+
+    /* MAIN */
+    .main {
+      flex: 1;
+      width: 100%;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 2.2rem 1.5rem 3.5rem;
+    }
+
+    .page { display: none; animation: reveal 0.28s ease; }
+    .page.active { display: block; }
+
+    @keyframes reveal {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* EDITORIAL HERO */
+    .editorial-hero {
+      display: grid;
+      grid-template-columns: 1.45fr 0.85fr;
+      gap: 1.5rem;
+      align-items: stretch;
+      margin-bottom: 2.4rem;
+    }
+
+    .hero-main {
+      background: var(--bg-card);
+      border: 1.5px solid var(--line);
+      border-radius: 16px;
+      padding: 2.3rem;
+    }
+
+    .kicker {
+      display: inline-block;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--terracotta);
+      background: var(--terracotta-tint);
+      padding: 0.3rem 0.7rem;
+      border-radius: 6px;
+      margin-bottom: 1rem;
+    }
+
+    .hero-main h1 {
+      font-family: 'Fraunces', serif;
+      font-size: clamp(1.9rem, 3.6vw, 2.75rem);
+      font-weight: 800;
+      line-height: 1.14;
+      margin-bottom: 0.95rem;
+    }
+
+    .hero-main h1 em {
+      font-style: italic;
+      color: var(--terracotta);
+    }
+
+    .hero-main p {
+      color: var(--navy-soft);
+      font-size: 0.98rem;
+      line-height: 1.72;
+      margin-bottom: 1.7rem;
+    }
+
+    .actions { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+
+    .btn {
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 0.8rem 1.45rem;
+      border-radius: 9px;
+      cursor: pointer;
+      border: 1.5px solid transparent;
+      transition: 0.18s;
+    }
+
+    .btn-accent {
+      background: var(--terracotta);
+      color: #ffffff;
+    }
+
+    .btn-accent:hover {
+      background: var(--terracotta-dark);
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
+      background: var(--bg-warm);
+      color: var(--navy);
+      border-color: var(--navy);
+    }
+
+    .btn-outline:hover {
+      background: var(--navy);
+      color: #ffffff;
+    }
+
+    .hero-side {
+      background: var(--navy);
+      color: #ffffff;
+      border-radius: 16px;
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .side-label {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.74rem;
+      color: #93c5fd;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .side-stat {
+      font-family: 'Fraunces', serif;
+      font-size: 2.6rem;
+      font-weight: 800;
+      line-height: 1.1;
+      margin: 0.5rem 0;
+    }
+
+    .side-list {
+      list-style: none;
+      border-top: 1px solid rgba(255, 255, 255, 0.16);
+      padding-top: 1rem;
+      font-size: 0.88rem;
+      color: #cbd5e1;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    /* CHAPTER CARDS */
+    .list-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 0.75rem;
+      margin-bottom: 1.2rem;
+      border-bottom: 1.5px solid var(--line);
+    }
+
+    .list-header h2 {
+      font-family: 'Fraunces', serif;
+      font-size: 1.35rem;
+    }
+
+    .list-header span {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.78rem;
+      color: var(--navy-soft);
+    }
+
+    .chapter-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
+      gap: 1.1rem;
+    }
+
+    .chapter-card {
+      background: var(--bg-card);
+      border: 1.5px solid var(--line);
+      border-radius: 14px;
+      padding: 1.45rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .chapter-card:hover {
+      border-color: var(--terracotta);
+      transform: translateY(-3px);
+      box-shadow: 0 10px 22px rgba(15, 37, 55, 0.08);
+    }
+
+    .num-badge {
+      font-family: 'Fraunces', serif;
+      font-size: 1.65rem;
+      font-weight: 800;
+      color: var(--terracotta);
+      line-height: 1;
+    }
+
+    .chapter-card h3 { font-size: 1.08rem; font-weight: 800; margin-bottom: 0.35rem; }
+    .chapter-card p { font-size: 0.87rem; color: var(--navy-soft); line-height: 1.55; }
+    .read-more { font-size: 0.83rem; font-weight: 800; color: var(--navy); }
+
+    /* MATERI */
+    .materi-wrap {
+      display: grid;
+      grid-template-columns: 255px 1fr;
+      gap: 1.4rem;
+      align-items: start;
+    }
+
+    .materi-menu {
+      background: var(--bg-card);
+      border: 1.5px solid var(--line);
+      border-radius: 14px;
+      padding: 0.65rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+    }
+
+    .menu-item {
+      text-align: left;
+      background: transparent;
+      border: none;
+      color: var(--navy-soft);
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.88rem;
+      padding: 0.78rem 0.9rem;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: 0.16s;
+    }
+
+    .menu-item:hover { background: var(--bg-warm); color: var(--navy); }
+    .menu-item.active { background: var(--terracotta-tint); color: var(--terracotta); }
+
+    .materi-article {
+      background: var(--bg-card);
+      border: 1.5px solid var(--line);
+      border-radius: 16px;
+      padding: 2rem 2.2rem;
+      line-height: 1.8;
+    }
+
+    .materi-article h2 {
+      font-family: 'Fraunces', serif;
+      font-size: 1.6rem;
+      padding-bottom: 0.7rem;
+      margin-bottom: 1rem;
+      border-bottom: 1.5px solid var(--line);
+    }
+
+    .materi-article h4 { color: var(--terracotta); margin: 1.25rem 0 0.45rem; }
+    .materi-article ul { padding-left: 1.25rem; color: var(--navy-soft); }
+    .materi-article li { margin-bottom: 0.35rem; }
+
+    pre {
+      background: var(--navy);
+      color: #f8fafc;
+      padding: 1.1rem;
+      border-radius: 10px;
+      overflow-x: auto;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.82rem;
+      line-height: 1.65;
+      margin: 1rem 0;
+    }
+
+    /* QUIZ */
+    .quiz-box {
+      max-width: 680px;
+      margin: 0 auto;
+      background: var(--bg-card);
+      border: 1.5px solid var(--line);
+      border-radius: 16px;
+      padding: 2.1rem;
+    }
+
+    .q-top {
+      display: flex;
+      justify-content: space-between;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.82rem;
+      color: var(--navy-soft);
+      margin-bottom: 0.65rem;
+    }
+
+    .q-track {
+      height: 8px;
+      background: var(--bg-warm);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 1.6rem;
+    }
+
+    .q-fill {
+      height: 100%;
+      background: var(--terracotta);
+      transition: width 0.3s ease;
+    }
+
+    .q-title { font-size: 1.18rem; font-weight: 800; margin-bottom: 1.25rem; line-height: 1.45; }
+    .q-opts { display: flex; flex-direction: column; gap: 0.7rem; }
+
+    .q-btn {
+      text-align: left;
+      background: var(--bg-warm);
+      border: 1.5px solid var(--line);
+      color: var(--navy);
+      font-family: inherit;
+      font-size: 0.93rem;
+      font-weight: 600;
+      padding: 0.9rem 1.15rem;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: 0.16s;
+    }
+
+    .q-btn:hover:not(:disabled) { border-color: var(--navy); }
+
+    .q-btn.correct {
+      background: var(--teal-tint);
+      border-color: var(--teal-ink);
+      color: var(--teal-ink);
+    }
+
+    .q-btn.wrong {
+      background: var(--rose-tint);
+      border-color: var(--rose-ink);
+      color: var(--rose-ink);
+    }
+
+    footer {
+      text-align: center;
+      padding: 1.35rem;
+      font-size: 0.84rem;
+      color: var(--navy-soft);
+      border-top: 1.5px solid var(--line);
+    }
+
+    @media (max-width: 820px) {
+      .editorial-hero { grid-template-columns: 1fr; }
+      .materi-wrap { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="header">
+    <div class="header-inner">
+      <div class="brand">
+        <span class="brand-title">Data Base</span>
+        <span class="brand-tag">Edisi Belajar</span>
+      </div>
+      <nav class="nav-tabs">
+        <button class="tab-btn active" onclick="openTab('home', this)">Beranda</button>
+        <button class="tab-btn" onclick="openTab('materi', this)">Materi</button>
+        <button class="tab-btn" onclick="openTab('quiz', this)">Kuis</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main">
+    <!-- BERANDA -->
+    <section id="home" class="page active">
+      <div class="editorial-hero">
+        <div class="hero-main">
+          <span class="kicker">PANDUAN BASIS DATA</span>
+          <h1>Memahami Konsep & Struktur <em>Basis Data</em> Lebih Rapi</h1>
+          <p>Rangkuman terstruktur mulai dari konsep dasar database, perbedaan SQL dan NoSQL, perintah query inti, hingga relasi tabel dan latihan soal acak.</p>
+          <div class="actions">
+            <button class="btn btn-accent" onclick="jumpMateri(0)">Mulai Baca Materi</button>
+            <button class="btn btn-outline" onclick="openTab('quiz', document.querySelectorAll('.tab-btn')[2])">Kerjakan Kuis</button>
+          </div>
+        </div>
+
+        <aside class="hero-side">
+          <div>
+            <div class="side-label">Ringkasan Modul</div>
+            <div class="side-stat">04 Bab</div>
+            <p style="font-size:0.88rem; color:#cbd5e1; line-height:1.55;">Disusun berurutan agar mudah dipahami dari dasar hingga contoh SQL.</p>
+          </div>
+          <ul class="side-list">
+            <li>• Pengenalan & Peran DBMS</li>
+            <li>• SQL vs NoSQL</li>
+            <li>• CRUD SQL & Primary/Foreign Key</li>
+            <li>• Kuis Soal & Opsi Teracak</li>
+          </ul>
+        </aside>
+      </div>
+
+      <div class="list-header">
+        <h2>Daftar Topik</h2>
+        <span>4 TOPIK</span>
+      </div>
+
+      <div class="chapter-grid">
+        <div class="chapter-card" onclick="jumpMateri(0)">
+          <div class="num-badge">01</div>
+          <div>
+            <h3>Pengenalan Database</h3>
+            <p>Konsep data, informasi, fungsi utama, dan peran DBMS.</p>
+          </div>
+          <span class="read-more">Baca Topik →</span>
+        </div>
+
+        <div class="chapter-card" onclick="jumpMateri(1)">
+          <div class="num-badge">02</div>
+          <div>
+            <h3>Jenis Database</h3>
+            <p>Perbandingan database relasional (SQL) dan non-relasional (NoSQL).</p>
+          </div>
+          <span class="read-more">Baca Topik →</span>
+        </div>
+
+        <div class="chapter-card" onclick="jumpMateri(2)">
+          <div class="num-badge">03</div>
+          <div>
+            <h3>SQL Dasar</h3>
+            <p>Perintah CREATE, INSERT, SELECT, UPDATE, dan DELETE.</p>
+          </div>
+          <span class="read-more">Baca Topik →</span>
+        </div>
+
+        <div class="chapter-card" onclick="jumpMateri(3)">
+          <div class="num-badge">04</div>
+          <div>
+            <h3>Tabel & Relasi</h3>
+            <p>Primary Key, Foreign Key, serta relasi 1:1, 1:N, dan M:N.</p>
+          </div>
+          <span class="read-more">Baca Topik →</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- MATERI -->
+    <section id="materi" class="page">
+      <div class="materi-wrap">
+        <aside class="materi-menu">
+          <button class="menu-item active" onclick="showBab(0, this)">1. Pengenalan Database</button>
+          <button class="menu-item" onclick="showBab(1, this)">2. Jenis Database</button>
+          <button class="menu-item" onclick="showBab(2, this)">3. SQL Dasar</button>
+          <button class="menu-item" onclick="showBab(3, this)">4. Tabel & Relasi</button>
+        </aside>
+        <article class="materi-article" id="materi-display"></article>
+      </div>
+    </section>
+
+    <!-- KUIS -->
+    <section id="quiz" class="page">
+      <div class="quiz-box" id="quiz-container"></div>
+    </section>
+  </main>
+
+  <footer>
+    Belajar Basis Data
+  </footer>
+
+  <script>
+    function openTab(id, btn) {
+      document.querySelectorAll('.page').forEach(el => el.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+    }
+
+    function jumpMateri(idx) {
+      openTab('materi', document.querySelectorAll('.tab-btn')[1]);
+      showBab(idx, document.querySelectorAll('.menu-item')[idx]);
+    }
+
+    const babList = [
+      {
+        title: "1. Pengenalan Database",
+        body: `
+          <p><strong>Database</strong> adalah kumpulan data terstruktur yang disimpan secara elektronik agar mudah diakses, dikelola, dan diperbarui kapan saja.</p>
+          <h4>Fungsi Utama Database</h4>
+          <ul>
+            <li>Mengurangi duplikasi atau redundansi data.</li>
+            <li>Menjaga konsistensi, integritas, dan keamanan data.</li>
+            <li>Mempercepat proses pencarian serta pengolahan informasi.</li>
+          </ul>
+          <p style="margin-top:0.85rem;"><strong>DBMS</strong> (Database Management System) seperti MySQL, PostgreSQL, dan SQLite adalah perangkat lunak yang digunakan untuk mengelola database tersebut.</p>
+        `
+      },
+      {
+        title: "2. Jenis-Jenis Database",
+        body: `
+          <h4>Relational Database (SQL)</h4>
+          <p>Data disimpan dalam bentuk tabel yang terdiri dari baris dan kolom serta saling terhubung. Contoh: <strong>MySQL, PostgreSQL, SQL Server</strong>.</p>
+          <h4>NoSQL Database</h4>
+          <p>Dirancang untuk data yang fleksibel atau tidak terstruktur seperti dokumen JSON, grafik, maupun key-value. Contoh: <strong>MongoDB, Redis</strong>.</p>
+        `
+      },
+      {
+        title: "3. SQL Dasar",
+        body: `
+          <p>Berikut adalah contoh perintah dasar SQL (CRUD) untuk mengelola tabel dan data:</p>
+          <pre>CREATE TABLE mahasiswa (
+  id INT PRIMARY KEY,
+  nama VARCHAR(100),
+  prodi VARCHAR(50)
+);
+
+INSERT INTO mahasiswa VALUES (1, 'Raka', 'Informatika');
+SELECT * FROM mahasiswa;
+UPDATE mahasiswa SET prodi = 'Sistem Informasi' WHERE id = 1;
+DELETE FROM mahasiswa WHERE id = 1;</pre>
+        `
+      },
+      {
+        title: "4. Tabel & Relasi",
+        body: `
+          <ul>
+            <li><strong>Primary Key:</strong> Atribut unik yang membedakan setiap baris data dalam tabel.</li>
+            <li><strong>Foreign Key:</strong> Kolom penghubung yang merujuk pada Primary Key di tabel lain.</li>
+          </ul>
+          <h4>Jenis-Jenis Relasi Tabel</h4>
+          <ul>
+            <li><strong>One-to-One (1:1):</strong> Satu data berpasangan tepat dengan satu data di tabel lain.</li>
+            <li><strong>One-to-Many (1:N):</strong> Satu data terhubung ke banyak data (contoh: 1 kelas memiliki banyak siswa).</li>
+            <li><strong>Many-to-Many (M:N):</strong> Banyak data terhubung ke banyak data melalui tabel perantara.</li>
+          </ul>
+        `
+      }
+    ];
+
+    function showBab(index, btn) {
+      document.querySelectorAll('.menu-item').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      const item = babList[index];
+      document.getElementById('materi-display').innerHTML = `<h2>${item.title}</h2>${item.body}`;
+    }
+    showBab(0, document.querySelector('.menu-item'));
+
+    const bankSoal = [
+      { q: "Perangkat lunak untuk mengelola database disebut...", opts: ["HTML", "DBMS", "Browser", "Compiler"], ans: 1 },
+      { q: "Kunci unik untuk membedakan tiap baris data disebut...", opts: ["Foreign Key", "Primary Key", "Index", "View"], ans: 1 },
+      { q: "Perintah SQL untuk menampilkan data adalah...", opts: ["SHOW", "GET", "SELECT", "READ"], ans: 2 },
+      { q: "MongoDB termasuk jenis database...", opts: ["Relational", "NoSQL", "Spreadsheet", "Hardware"], ans: 1 }
+    ];
+
+    function acak(list) {
+      const salinan = [...list];
+      for (let i = salinan.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [salinan[i], salinan[j]] = [salinan[j], salinan[i]];
+      }
+      return salinan;
+    }
+
+    function buatSesiKuis() {
+      return acak(bankSoal).map(soal => {
+        const opsiBerlabel = soal.opts.map((teks, idx) => ({
+          teks,
+          benar: idx === soal.ans
+        }));
+        const opsiAcak = acak(opsiBerlabel);
+        return {
+          q: soal.q,
+          opts: opsiAcak.map(o => o.teks),
+          ans: opsiAcak.findIndex(o => o.benar)
+        };
+      });
+    }
+
+    let sesi = buatSesiKuis();
+    let idxSoal = 0, skor = 0, terkunci = false;
+
+    function renderKuis() {
+      const wadah = document.getElementById('quiz-container');
+      if (idxSoal >= sesi.length) {
+        wadah.innerHTML = `
+          <div style="text-align:center; padding:1rem 0;">
+            <span class="kicker">HASIL KUIS</span>
+            <h2 style="font-family:'Fraunces',serif; font-size:1.9rem; margin:0.4rem 0;">Skor Kamu: ${skor * 25} / 100</h2>
+            <p style="color:var(--navy-soft); margin-bottom:1.4rem;">Benar ${skor} dari ${sesi.length} soal.</p>
+            <button class="btn btn-accent" onclick="ulangKuis()">Ulangi Kuis (Soal Acak)</button>
+          </div>
+        `;
+        return;
+      }
+
+      const sekarang = sesi[idxSoal];
+      const persen = (idxSoal / sesi.length) * 100;
+      terkunci = false;
+
+      wadah.innerHTML = `
+        <div class="q-top">
+          <span>SOAL ${idxSoal + 1} / ${sesi.length}</span>
+          <span>SKOR: ${skor * 25}</span>
+        </div>
+        <div class="q-track">
+          <div class="q-fill" style="width:${persen}%"></div>
+        </div>
+        <div class="q-title">${sekarang.q}</div>
+        <div class="q-opts">
+          ${sekarang.opts.map((o, i) => `<button class="q-btn" onclick="pilihJawaban(${i}, this)">${o}</button>`).join('')}
+        </div>
+        <div style="margin-top:1.4rem; text-align:right;">
+          <button class="btn btn-accent" id="btnLanjut" style="display:none;" onclick="soalBerikutnya()">Lanjut →</button>
+        </div>
+      `;
+    }
+
+    function pilihJawaban(i, el) {
+      if (terkunci) return;
+      terkunci = true;
+      const kunci = sesi[idxSoal].ans;
+      const semuaBtn = document.querySelectorAll('.q-btn');
+      if (i === kunci) {
+        el.classList.add('correct');
+        skor++;
+      } else {
+        el.classList.add('wrong');
+        semuaBtn[kunci].classList.add('correct');
+      }
+      semuaBtn.forEach(b => b.disabled = true);
+      document.getElementById('btnLanjut').style.display = 'inline-block';
+    }
+
+    function soalBerikutnya() { idxSoal++; renderKuis(); }
+    function ulangKuis() {
+      sesi = buatSesiKuis();
+      idxSoal = 0;
+      skor = 0;
+      renderKuis();
+    }
+    renderKuis();
+  </script>
+</body>
+</html>
